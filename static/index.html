@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Image → PDF Converter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo-line">
+      <div class="logo-icon">🖼️</div>
+      <h1>Image → PDF</h1>
+    </div>
+    <p class="subtitle">concurrent pipeline • zero-border • server-side processing</p>
+  </header>
+
+  <!-- Drop zone -->
+  <div id="dropzone" onclick="document.getElementById('fileInput').click()">
+    <span class="drop-icon">📂</span>
+      <div class="drop-title">Drop folder here</div>
+      <div class="drop-sub">or click to browse · select an entire folder</div>
+    <input type="file" id="fileInput" multiple webkitdirectory/>
+  </div>
+
+  <!-- File tags -->
+  <div id="fileTags"></div>
+  <div id="statsBar">
+    <span id="fileCount">0 files</span>
+    <span id="totalSize">0 KB</span>
+    <span id="clearAll" style="cursor:pointer;color:var(--accent2);" onclick="clearFiles()">clear all ×</span>
+  </div>
+
+  <!-- Convert button -->
+  <button id="convertBtn" disabled onclick="startConvert()">▶  Convert to PDF</button>
+
+  <!-- Progress -->
+  <div id="progressSection">
+    <div class="prog-header">
+      <span class="prog-label" id="progLabel">Processing...</span>
+      <span class="prog-pct" id="progPct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-stats">
+      <div class="prog-stat">
+        <div class="prog-stat-val" id="statDone">0</div>
+        <div class="prog-stat-lbl">Done</div>
+      </div>
+      <div class="prog-stat">
+        <div class="prog-stat-val" id="statSpeed">—</div>
+        <div class="prog-stat-lbl">img/s</div>
+      </div>
+      <div class="prog-stat">
+        <div class="prog-stat-val" id="statETA">—</div>
+        <div class="prog-stat-lbl">ETA (s)</div>
+      </div>
+    </div>
+    <div id="statusMsg">Waiting...</div>
+  </div>
+
+  <!-- Done banner -->
+  <div id="doneBanner">
+    <div class="done-icon">✅</div>
+    <div class="done-title">Conversion Complete!</div>
+    <div class="done-sub" id="doneStats"></div>
+    <a id="downloadBtn" href="#" download="output.pdf">⬇  Download PDF</a>
+  </div>
+
+  <!-- Formats -->
+  <div class="formats">
+    <span class="formats-lbl">Supported</span>
+    <span class="fmt-badge">JPG</span>
+    <span class="fmt-badge">PNG</span>
+    <span class="fmt-badge">GIF</span>
+    <span class="fmt-badge">WEBP</span>
+    <span class="fmt-badge">BMP</span>
+    <span class="fmt-badge">TIFF</span>
+  </div>
+
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
